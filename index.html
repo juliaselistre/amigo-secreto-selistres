@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amigo secreto dos Selistres</title>
+<meta name="description" content="Amigo secreto da família Selistre: entre com seu e-mail e código, sorteie seu amigo secreto e preencha sua lista de gostos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--red:#b3122e;--gold:#f4b942;--green:#1d6b4a;--bg:light-dark(#ffffff,#0f1512);--card:light-dark(#fbf6ee,#18211c);--ink:light-dark(#1d1a17,#f3efe8);--mute:light-dark(#6b625a,#b3ada4);--line:light-dark(#e8dfd2,#2c3830)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
+button,input,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border:0;border-radius:999px;padding:10px 22px;font-weight:700;cursor:pointer;background:var(--red);color:#fff}
+button.alt{background:var(--green)}button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.mini{min-height:36px;padding:6px 14px;font-size:14px}
+button:disabled{opacity:.55;cursor:default}
+input,textarea{width:100%;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 14px}
+textarea{min-height:72px;resize:vertical}
+label{display:block;font-weight:700;margin:14px 0 6px}label span{font-weight:400;color:var(--mute);font-size:14px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.msg{font-weight:700;min-height:1.5em;margin:10px 0 0}.msg.erro{color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;padding-top:36px;padding-bottom:40px}
+.hero h1{font-size:clamp(36px,6.5vw,58px);font-weight:800}
+.hero p{font-size:17px;max-width:34em;margin:14px 0 0;opacity:.95}
+.rules{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;list-style:none}
+.rules li{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:8px 14px;font-weight:700}
+.rules b{color:var(--gold)}
+.hero svg{width:100%;height:auto;max-height:320px}
+.snow{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.4px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.2px);background-size:90px 90px,55px 55px;background-position:0 0,25px 35px;opacity:.25;animation:fall 14s linear infinite}
+@keyframes fall{to{background-position:0 360px,25px 255px}}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero svg{max-height:210px}}
+</style>
+<header class="hero">
+<div class="snow"></div>
+<div class="wrap">
+<div>
+<h1>Amigo secreto dos Selistres</h1>
+<p>Entre com seu e-mail e o código que chegou para você, sorteie seu amigo secreto e conte do que você gosta.</p>
+<ul class="rules"><li>🍬 1 doce</li><li>🥟 1 salgado</li><li>🥤 1 bebida da <b>cor sorteada</b></li></ul>
+</div>
+<svg viewBox="0 0 420 300" role="img" aria-label="Três presentes embrulhados: um doce, um salgado e uma bebida colorida, sob um varal de luzes">
+<path d="M0 30 Q105 70 210 34 T420 34" fill="none" stroke="#0b3d29" stroke-width="3"/>
+<circle cx="40" cy="44" r="8" fill="#f4b942"/><circle cx="100" cy="56" r="8" fill="#5fd38d"/><circle cx="160" cy="50" r="8" fill="#fff"/><circle cx="230" cy="36" r="8" fill="#f4b942"/><circle cx="300" cy="44" r="8" fill="#5fd38d"/><circle cx="370" cy="36" r="8" fill="#fff"/>
+<rect x="20" y="170" width="120" height="110" rx="10" fill="#1d6b4a"/><rect x="72" y="170" width="16" height="110" fill="#f4b942"/><rect x="20" y="214" width="120" height="16" fill="#f4b942"/>
+<path d="M80 170 C55 140 40 160 80 170 C120 160 105 140 80 170Z" fill="#f4b942"/>
+<g transform="translate(80 125)"><circle r="20" fill="#fff"/><path d="M-20 0 L-36 -12 L-36 12Z M20 0 L36 -12 L36 12Z" fill="#fff"/><path d="M-14 -14 Q0 0 -14 14 M0 -20 Q14 0 0 20 M14 -14 Q0 0 14 14" stroke="#b3122e" stroke-width="5" fill="none"/></g>
+<text x="80" y="296" text-anchor="middle" fill="#fff" font-family="Nunito" font-weight="700" font-size="14">doce</text>
+<rect x="150" y="150" width="120" height="130" rx="10" fill="#fff"/><rect x="202" y="150" width="16" height="130" fill="#b3122e" opacity=".85"/><rect x="150" y="206" width="120" height="16" fill="#b3122e" opacity=".85"/>
+<path d="M210 150 C185 120 170 140 210 150 C250 140 235 120 210 150Z" fill="#1d6b4a"/>
+<path d="M210 70 C188 92 180 118 190 128 Q210 138 230 128 C240 118 232 92 210 70Z" fill="#d98a2b"/><path d="M196 112 Q210 120 224 112" stroke="#a7621a" stroke-width="3" fill="none"/>
+<text x="210" y="296" text-anchor="middle" fill="#fff" font-family="Nunito" font-weight="700" font-size="14">salgado</text>
+<rect x="280" y="180" width="120" height="100" rx="10" fill="#f4b942"/><rect x="332" y="180" width="16" height="100" fill="#1d6b4a"/><rect x="280" y="220" width="120" height="16" fill="#1d6b4a"/>
+<path d="M340 180 C315 150 300 170 340 180 C380 170 365 150 340 180Z" fill="#b3122e"/>
+<rect x="328" y="78" width="24" height="18" rx="3" fill="#0b3d29"/><path d="M326 96 h28 v8 q14 10 14 30 v34 q0 8 -8 8 h-40 q-8 0 -8 -8 v-34 q0 -20 14 -30z" fill="url(#cor)"/>
+<defs><linearGradient id="cor" x1="0" x2="1"><stop offset="0" stop-color="#ff5d8f"/><stop offset=".33" stop-color="#ffd23f"/><stop offset=".66" stop-color="#3bceac"/><stop offset="1" stop-color="#6a4cff"/></linearGradient></defs>
+<text x="340" y="296" text-anchor="middle" fill="#fff" font-family="Nunito" font-weight="700" font-size="14">bebida colorida</text>
+</svg>
+</div>
+</header>
+
+<style>
+main{padding:40px 0 56px}
+.box{background:var(--card);border-radius:22px;padding:24px;max-width:520px;margin:0 auto}
+.box h2{font-size:32px;color:var(--red)}
+.lead{color:var(--mute);margin:6px 0 0}
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
+.topo h2{font-size:clamp(28px,4.5vw,40px)}
+.sorteio{background:var(--green);color:#fff;border-radius:22px;padding:24px;text-align:center}
+.sorteio h3{font-size:24px;color:var(--gold)}
+.caixa{font-size:84px;line-height:1;margin:16px 0;display:inline-block}
+.caixa.chacoalha{animation:chac .25s ease-in-out infinite}
+@keyframes chac{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.nomeAmigo{font-family:"Baloo 2";font-size:clamp(34px,7vw,48px);font-weight:800;margin:6px 0}
+.corTag{display:inline-block;background:var(--gold);color:#1d1a17;border-radius:999px;padding:6px 16px;font-weight:800;margin:6px 0 14px}
+.sorteio button{background:var(--gold);color:#1d1a17}
+.listaAmigo{background:rgba(0,0,0,.18);border-radius:16px;padding:14px;text-align:left;margin-top:8px}
+.listaAmigo dt{font-weight:700;color:var(--gold);margin-top:8px}.listaAmigo dd{margin:2px 0 0;white-space:pre-wrap}
+@media(max-width:780px){.duas{grid-template-columns:1fr}}
+</style>
+<main class="wrap">
+
+<section id="telaLogin" class="box">
+<h2>Entrar</h2>
+<p class="lead">Use o e-mail cadastrado e o código de 6 letras e números que chegou no seu e-mail.</p>
+<form id="fLogin">
+<label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
+<label for="codigo">Código</label><input id="codigo" autocomplete="off" maxlength="12" required style="text-transform:uppercase;letter-spacing:4px">
+<p></p><button type="submit" id="btnEntrar">Entrar</button>
+<p class="msg" id="msgLogin" role="status"></p>
+</form>
+<p class="lead" style="margin-top:18px">É a organizadora? <a href="#admin">Abrir o painel</a></p>
+</section>
+
+<section id="telaEu" hidden>
+<div class="topo"><h2 id="ola">Oi!</h2><button class="ghost mini" id="sair" type="button">Sair</button></div>
+<div class="duas">
+<div class="sorteio" id="cardSorteio">
+<h3>Seu amigo secreto</h3>
+<div id="antes"><div class="caixa" id="caixa" aria-hidden="true">🎁</div><p id="txtAntes">Clique para sortear. Depois de sorteado, ele fica guardado com você.</p><button type="button" id="btnSortear">Sortear meu amigo secreto</button></div>
+<div id="depois" hidden>
+<p style="margin:10px 0 0">Você tirou</p>
+<div class="nomeAmigo" id="nomeAmigo"></div>
+<div class="corTag" id="corAmigo"></div>
+<div id="listaAmigoBox"></div>
+</div>
+<p class="msg" id="msgSorteio" role="status"></p>
+</div>
+<form class="box" id="fLista" style="max-width:none;margin:0">
+<h2 style="font-size:28px">Minha lista de gostos</h2>
+<p class="lead">Quem te tirou vai receber isso por e-mail. Pode atualizar quando quiser.</p>
+<label for="doces">🍬 Doces que você ama <span>(chocolates, balas, bolos…)</span></label><textarea id="doces" maxlength="500"></textarea>
+<label for="salgados">🥟 Salgados que você ama</label><textarea id="salgados" maxlength="500"></textarea>
+<label for="bebidas">🥤 Bebidas que você ama</label><textarea id="bebidas" maxlength="500"></textarea>
+<label for="cor">🎨 Sua cor favorita</label><input id="cor" maxlength="60">
+<label for="nao">🚫 Não gosto ou não posso comer <span>(alergias, restrições)</span></label><textarea id="nao" maxlength="500"></textarea>
+<label for="recado">💌 Recadinho para seu amigo secreto</label><textarea id="recado" maxlength="500"></textarea>
+<p></p><button type="submit" class="alt" id="btnSalvar">Salvar minha lista</button>
+<p class="msg" id="msgLista" role="status"></p>
+</form>
+</div>
+</section>
+
+<style>
+.adm{max-width:900px;margin:0 auto}
+.adm .box{max-width:none}
+.pess{display:grid;gap:10px;margin:16px 0;padding:0;list-style:none}
+.pess li{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.pess .q{flex:1 1 220px}.pess .q b{display:block}.pess .q small{color:var(--mute);overflow-wrap:anywhere}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--line)}.tag.on{background:var(--green);color:#fff}
+.linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:end}
+@media(max-width:640px){.linha{grid-template-columns:1fr}}
+</style>
+<section id="telaAdmin" class="adm" hidden>
+<div class="box" id="admLogin">
+<h2>Painel da organizadora</h2>
+<form id="fAdm"><label for="admCod">Código da organizadora</label><input id="admCod" type="password" autocomplete="off"><p></p><button type="submit">Abrir painel</button></form>
+<p class="msg" id="msgAdm" role="status"></p>
+<p class="lead"><a href="#">Voltar</a></p>
+</div>
+<div class="box" id="admPainel" hidden>
+<div class="topo"><h2>Participantes</h2><a href="#">Voltar ao site</a></div>
+<p class="lead">O painel nunca mostra quem tirou quem. Cada pessoa cadastrada recebe um código pessoal por e-mail.</p>
+<ul class="pess" id="lista"></ul>
+<form id="fAdd" class="linha"><div><label for="nNome">Nome</label><input id="nNome" maxlength="60"></div><div><label for="nEmail">E-mail</label><input id="nEmail" type="email"></div><button type="submit" class="alt">Adicionar</button></form>
+<label for="cores">Cores possíveis para a bebida <span>(separadas por vírgula; uma diferente para cada pessoa)</span></label>
+<input id="cores">
+<p></p>
+<div class="tags" style="gap:10px"><button type="button" class="ghost" id="btnCores">Salvar cores</button><button type="button" id="btnAbrir">Liberar o sorteio</button></div>
+<p class="msg" id="msgPainel" role="status"></p>
+<p class="lead" id="pend"></p>
+</div>
+</section>
+</main>
+
+<script>
+{
+const URL_SB='https://ykfrlgnnjzfwdryduwhd.supabase.co',KEY='sb_publishable_qQhdA17g2FY00PW2TyT-Vw_au8Uxdk8';
+const $=i=>document.getElementById(i);
+const msg=(id,t,erro)=>{const e=$(id);e.textContent=t||'';e.classList.toggle('erro',!!erro)};
+async function rpc(fn,args){
+ const r=await fetch(URL_SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY},body:JSON.stringify(args)});
+ const d=await r.json().catch(()=>null);
+ if(!r.ok)throw new Error((d&&d.message)||'Não consegui falar com o servidor. Tente de novo.');
+ return d;
+}
+const store={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
+const CAMPOS=[['doces','🍬 Doces'],['salgados','🥟 Salgados'],['bebidas','🥤 Bebidas'],['cor','🎨 Cor favorita'],['nao','🚫 Não gosta / não pode'],['recado','💌 Recado']];
+let eu=null;
+
+function rota(){const adm=location.hash==='#admin';$('telaAdmin').hidden=!adm;$('telaLogin').hidden=adm||!!eu;$('telaEu').hidden=adm||!eu}
+addEventListener('hashchange',rota);
+
+function mostraAmigo(a){
+ if(!a){$('antes').hidden=false;$('depois').hidden=true;return}
+ $('antes').hidden=true;$('depois').hidden=false;
+ $('nomeAmigo').textContent=a.nome;$('corAmigo').textContent='Bebida da cor '+a.cor;
+ const box=$('listaAmigoBox');box.textContent='';
+ const l=a.lista&&CAMPOS.filter(([k])=>(a.lista[k]||'').trim());
+ if(!l||!l.length){const p=document.createElement('p');p.textContent=a.nome+' ainda não preencheu a lista. Quando preencher, você recebe por e-mail. 💌';box.append(p);return}
+ const dl=document.createElement('dl');dl.className='listaAmigo';
+ for(const[k,t]of l){const dt=document.createElement('dt');dt.textContent=t;const dd=document.createElement('dd');dd.textContent=a.lista[k];dl.append(dt,dd)}
+ box.append(dl);
+}
+function carrega(d){
+ eu.nome=d.nome;$('ola').textContent='Oi, '+d.nome+'! 🎄';
+ const l=d.minha_lista||{};for(const[k]of CAMPOS)$(k).value=l[k]||'';
+ mostraAmigo(d.amigo);
+ if(!d.amigo&&!d.aberto){$('btnSortear').disabled=true;$('txtAntes').textContent='O sorteio ainda não foi liberado. Enquanto isso, preencha sua lista!'}
+ else{$('btnSortear').disabled=false;$('txtAntes').textContent='Clique para sortear. Depois de sorteado, ele fica guardado com você.'}
+ rota();
+}
+async function entrar(email,codigo){const d=await rpc('entrar',{p_email:email,p_codigo:codigo});eu={email,codigo};store.set('as_email',email);store.set('as_cod',codigo);carrega(d)}
+
+$('fLogin').addEventListener('submit',async e=>{e.preventDefault();$('btnEntrar').disabled=true;msg('msgLogin','Entrando…');
+ try{await entrar($('email').value.trim().toLowerCase(),$('codigo').value.trim().toUpperCase());msg('msgLogin','');$('codigo').value=''}
+ catch(err){msg('msgLogin',err.message,true)}$('btnEntrar').disabled=false});
+$('sair').addEventListener('click',()=>{eu=null;store.set('as_email',null);store.set('as_cod',null);rota()});
+
+$('btnSortear').addEventListener('click',async()=>{
+ $('btnSortear').disabled=true;$('caixa').classList.add('chacoalha');msg('msgSorteio','Sorteando…');
+ const espera=new Promise(r=>setTimeout(r,1600));
+ try{const[a]=await Promise.all([rpc('sortear',{p_email:eu.email,p_codigo:eu.codigo}),espera]);mostraAmigo(a);msg('msgSorteio','')}
+ catch(err){await espera;msg('msgSorteio',err.message,true);$('btnSortear').disabled=false}
+ $('caixa').classList.remove('chacoalha');
+});
+
+$('fLista').addEventListener('submit',async e=>{e.preventDefault();$('btnSalvar').disabled=true;msg('msgLista','Salvando…');
+ const lista={};for(const[k]of CAMPOS)lista[k]=$(k).value;
+ try{const r=await rpc('salvar_lista',{p_email:eu.email,p_codigo:eu.codigo,p_lista:lista});msg('msgLista',r.avisado?'Salvo! Seu amigo secreto vai receber por e-mail. 🎁':'Salvo! Quando alguém te sortear, recebe sua lista por e-mail. 🎁')}
+ catch(err){msg('msgLista',err.message,true)}$('btnSalvar').disabled=false});
+
+/* ---------- organizadora ---------- */
+let adm=null;
+function renderAdm(d){
+ $('admLogin').hidden=true;$('admPainel').hidden=false;
+ const ul=$('lista');ul.textContent='';
+ const comecou=d.participantes.some(p=>p.ja_sorteou);
+ for(const p of d.participantes){
+  const li=document.createElement('li');
+  const q=document.createElement('div');q.className='q';const b=document.createElement('b');b.textContent=p.nome;const s=document.createElement('small');s.textContent=p.email;q.append(b,s);
+  const t=document.createElement('div');t.className='tags';
+  for(const[on,txt]of[[p.ja_sorteou,'já sorteou'],[p.lista_ok,'lista preenchida']]){const x=document.createElement('span');x.className='tag'+(on?' on':'');x.textContent=txt;t.append(x)}
+  const r=document.createElement('button');r.type='button';r.className='ghost mini';r.textContent='Reenviar código';
+  r.onclick=()=>acao('admin_reenviar_codigo',{p_id:p.id},'Novo código de '+p.nome+' na fila de envio.');
+  li.append(q,t,r);
+  if(!comecou){const x=document.createElement('button');x.type='button';x.className='ghost mini';x.textContent='Remover';x.onclick=()=>acao('admin_remover',{p_id:p.id},p.nome+' removido(a).');li.append(x)}
+  ul.append(li);
+ }
+ if(!d.participantes.length){const li=document.createElement('li');li.textContent='Ninguém cadastrado ainda. Adicione os primos abaixo.';ul.append(li)}
+ $('fAdd').hidden=comecou;
+ $('cores').value=(d.cores||[]).join(', ');
+ $('btnAbrir').textContent=d.aberto?'Fechar o sorteio':'Liberar o sorteio';$('btnAbrir').dataset.aberto=d.aberto?'1':'';
+ $('pend').textContent=d.emails_pendentes?d.emails_pendentes+' e-mail(s) na fila, saindo em até 1 hora.':'Todos os e-mails foram enviados ✔';
+}
+async function recarrega(){renderAdm(await rpc('admin_listar',{p_admin:adm}))}
+async function acao(fn,args,ok){msg('msgPainel','…');try{await rpc(fn,Object.assign({p_admin:adm},args));await recarrega();msg('msgPainel',ok)}catch(err){msg('msgPainel',err.message,true)}}
+$('fAdm').addEventListener('submit',async e=>{e.preventDefault();msg('msgAdm','Abrindo…');adm=$('admCod').value.trim();
+ try{await recarrega();msg('msgAdm','');$('admCod').value=''}catch(err){adm=null;msg('msgAdm',err.message,true)}});
+$('fAdd').addEventListener('submit',e=>{e.preventDefault();const n=$('nNome').value.trim(),m=$('nEmail').value.trim();if(!n||!m){msg('msgPainel','Preencha nome e e-mail.',true);return}
+ acao('admin_adicionar',{p_nome:n,p_email:m},n+' cadastrado(a)! O código vai por e-mail.').then(()=>{if(!$('msgPainel').classList.contains('erro')){$('nNome').value='';$('nEmail').value=''}})});
+$('btnCores').addEventListener('click',()=>acao('admin_config',{p_aberto:null,p_cores:$('cores').value.split(',').map(s=>s.trim()).filter(Boolean)},'Cores salvas.'));
+$('btnAbrir').addEventListener('click',()=>{const abrir=!$('btnAbrir').dataset.aberto;acao('admin_config',{p_aberto:abrir,p_cores:null},abrir?'Sorteio liberado! 🎉':'Sorteio fechado.')});
+
+rota();
+const se=store.get('as_email'),sc=store.get('as_cod');
+if(se&&sc)entrar(se,sc).catch(()=>{store.set('as_email',null);store.set('as_cod',null)});
+}
+</script>
+</body>
+</html>
