@@ -4,6 +4,7 @@ Site do amigo secreto da família: cada um dá 1 doce, 1 salgado e 1 bebida de u
 
 - **Site:** GitHub Pages (`index.html`, sem build).
 - **Dados:** Supabase (projeto `amigo-secreto-selistres`). As tabelas não são acessíveis pelo site; tudo passa por funções que exigem o código pessoal de cada e-mail (ou o código da organizadora).
-- **Sorteio:** cada pessoa sorteia o seu na hora. Ninguém tira a si mesmo, ninguém é tirado duas vezes, e depois de sorteado o par fica gravado (sortear de novo devolve o mesmo).
-- **Códigos:** a organizadora cadastra nome e e-mail; cada pessoa pega o próprio código em "Primeiro acesso" (aparece uma única vez). Se alguém perder, a organizadora libera de novo sem perder o sorteio.
-- **Listas:** aparecem só na tela de quem tirou a pessoa. Nenhum e-mail é enviado.
+- **Acesso:** cada primo recebe pelo WhatsApp um link exclusivo e cria um PIN de 4 números no primeiro acesso; sem o PIN o link não abre.
+- **Etapa 1:** cada um preenche a própria lista de gostos.
+- **Etapa 2:** a organizadora faz o sorteio de uma vez (ninguém tira a si mesmo, ninguém é tirado duas vezes, resultado gravado e sem refazer) e reenvia o mesmo link; aí cada um vê quem tirou, a cor da bebida, o recado e a lista da pessoa.
+- O painel da organizadora (`#admin`) nunca mostra quem tirou quem.

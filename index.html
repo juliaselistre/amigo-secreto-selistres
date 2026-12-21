@@ -2,9 +2,11 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Amigo secreto dos Selistres</title>
-<meta name="description" content="Amigo secreto da família Selistre: entre com seu e-mail e código, sorteie seu amigo secreto e preencha sua lista de gostos.">
+<meta name="description" content="Amigo secreto da família Selistre: abra seu link exclusivo, crie seu PIN, sorteie seu amigo secreto e preencha sua lista de gostos.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -47,7 +49,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}label span{font-weight:400
 <div class="wrap">
 <div>
 <h1>Amigo secreto dos Selistres</h1>
-<p>Entre com seu e-mail e seu código pessoal, sorteie seu amigo secreto e conte do que você gosta.</p>
+<p>Abra seu link exclusivo, conte do que você gosta e, depois do sorteio, descubra quem você tirou.</p>
 <ul class="rules"><li>🍬 1 doce</li><li>🥟 1 salgado</li><li>🥤 1 bebida da <b>cor sorteada</b></li></ul>
 </div>
 <svg viewBox="0 0 420 300" role="img" aria-label="Três presentes embrulhados: um doce, um salgado e uma bebida colorida, sob um varal de luzes">
@@ -70,11 +72,13 @@ label{display:block;font-weight:700;margin:14px 0 6px}label span{font-weight:400
 </div>
 </header>
 
+
 <style>
 main.wrap{padding-top:40px;padding-bottom:56px}
 .box{background:var(--card);border-radius:22px;padding:24px;max-width:520px;margin:0 auto}
 .box h2{font-size:32px;color:var(--red)}
 .lead{color:var(--mute);margin:6px 0 0}
+.pin{font-size:28px!important;letter-spacing:14px;text-align:center;font-weight:800}
 .duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
 .topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}
 .topo h2{font-size:clamp(28px,4.5vw,40px)}
@@ -86,53 +90,53 @@ main.wrap{padding-top:40px;padding-bottom:56px}
 .nomeAmigo{font-family:"Baloo 2";font-size:clamp(34px,7vw,48px);font-weight:800;margin:6px 0}
 .corTag{display:inline-block;background:var(--gold);color:#1d1a17;border-radius:999px;padding:6px 16px;font-weight:800;margin:6px 0 14px}
 .sorteio button{background:var(--gold);color:#1d1a17}
+.recado{font-size:18px;font-style:italic;margin:4px 0 12px}
 .listaAmigo{background:rgba(0,0,0,.18);border-radius:16px;padding:14px;text-align:left;margin-top:8px}
 .listaAmigo dt{font-weight:700;color:var(--gold);margin-top:8px}.listaAmigo dd{margin:2px 0 0;white-space:pre-wrap}
 @media(max-width:780px){.duas{grid-template-columns:1fr}}
 </style>
 <main class="wrap">
 
-<section id="telaLogin" class="box">
-<h2>Entrar</h2>
-<p class="lead">Use o e-mail cadastrado e o seu código de 6 letras e números.</p>
-<form id="fLogin">
-<label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
-<label for="codigo">Código</label><input id="codigo" autocomplete="off" maxlength="12" required style="text-transform:uppercase;letter-spacing:4px">
-<p></p><button type="submit" id="btnEntrar">Entrar</button>
-<p class="msg" id="msgLogin" role="status"></p>
+<section id="telaSemLink" class="box" hidden>
+<h2>Cadê seu link?</h2>
+<p class="lead">Cada primo recebeu um link exclusivo pelo WhatsApp. Abra o amigo secreto por ele.</p>
+<p class="lead" style="margin-top:18px">É a organizadora? <a href="#admin">Abrir o painel</a></p>
+</section>
+
+<section id="telaCriarPin" class="box" hidden>
+<h2 id="olaPin">Oi!</h2>
+<p class="lead">Este é o seu link exclusivo. Crie um PIN de 4 números: a partir de agora o link só abre com ele. Não conte para ninguém!</p>
+<form id="fCriar">
+<label for="pin1">Crie seu PIN</label><input id="pin1" class="pin" inputmode="numeric" maxlength="4" autocomplete="off" type="password">
+<label for="pin2">Repita o PIN</label><input id="pin2" class="pin" inputmode="numeric" maxlength="4" autocomplete="off" type="password">
+<p></p><button type="submit" id="btnCriar">Criar PIN e entrar</button>
+<p class="msg" id="msgCriar" role="status"></p>
 </form>
 </section>
 
-<section id="telaPrimeiro" class="box" style="margin-top:18px">
-<h2 style="font-size:26px;color:var(--green)">Primeiro acesso</h2>
-<p class="lead">Ainda não tem código? Digite seu e-mail e o seu código aparece aqui, uma única vez. Anote ou tire um print!</p>
-<form id="fPrimeiro">
-<label for="email1">E-mail</label><input id="email1" type="email" autocomplete="email" required>
-<p></p><button type="submit" class="alt" id="btnPrimeiro">Pegar meu código</button>
-<p class="msg" id="msgPrimeiro" role="status"></p>
+<section id="telaPin" class="box" hidden>
+<h2 id="olaEntrar">Oi!</h2>
+<p class="lead">Digite seu PIN de 4 números.</p>
+<form id="fPin">
+<label for="pin">PIN</label><input id="pin" class="pin" inputmode="numeric" maxlength="4" autocomplete="off" type="password">
+<p></p><button type="submit" id="btnPin">Entrar</button>
+<p class="msg" id="msgPin" role="status"></p>
 </form>
-<div id="codBox" hidden style="text-align:center;background:var(--green);color:#fff;border-radius:18px;padding:18px;margin-top:12px">
-<p style="margin:0" id="codOla"></p>
-<p id="codTxt" style="font-family:'Baloo 2';font-size:44px;font-weight:800;letter-spacing:8px;margin:6px 0;color:var(--gold)"></p>
-<p style="margin:0 0 12px">Guarde bem e não mostre para ninguém. 🤫</p>
-<button type="button" id="btnUsarCod" style="background:var(--gold);color:#1d1a17">Entrar com este código</button>
-</div>
-<p class="lead" style="margin-top:18px">É a organizadora? <a href="#admin">Abrir o painel</a></p>
+<p class="lead" style="margin-top:14px">Esqueceu o PIN? Peça um link novo à organizadora. Seu sorteio continua guardado.</p>
 </section>
 
 <section id="telaEu" hidden>
 <div class="topo"><h2 id="ola">Oi!</h2><button class="ghost mini" id="sair" type="button">Sair</button></div>
 <div class="duas">
-<div class="sorteio" id="cardSorteio">
+<div class="sorteio">
 <h3>Seu amigo secreto</h3>
-<div id="antes"><div class="caixa" id="caixa" aria-hidden="true">🎁</div><p id="txtAntes">Clique para sortear. Depois de sorteado, ele fica guardado com você.</p><button type="button" id="btnSortear">Sortear meu amigo secreto</button></div>
+<div id="antes"><div class="caixa chacoalha" aria-hidden="true">🎁</div><p>O sorteio ainda não aconteceu. Preencha sua lista ao lado; quando o sorteio sair, você recebe uma mensagem e vê aqui quem tirou.</p></div>
 <div id="depois" hidden>
 <p style="margin:10px 0 0">Você tirou</p>
 <div class="nomeAmigo" id="nomeAmigo"></div>
 <div class="corTag" id="corAmigo"></div>
 <div id="listaAmigoBox"></div>
 </div>
-<p class="msg" id="msgSorteio" role="status"></p>
 </div>
 <form class="box" id="fLista" style="max-width:none;margin:0">
 <h2 style="font-size:28px">Minha lista de gostos</h2>
@@ -154,9 +158,11 @@ main.wrap{padding-top:40px;padding-bottom:56px}
 .adm .box{max-width:none}
 .pess{display:grid;gap:10px;margin:16px 0;padding:0;list-style:none}
 .pess li{background:var(--bg);border:2px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
-.pess .q{flex:1 1 220px}.pess .q b{display:block}.pess .q small{color:var(--mute);overflow-wrap:anywhere}
+.pess .q{flex:1 1 220px}.pess .q b{display:block}.pess .q small{color:var(--mute)}
 .tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--line)}.tag.on{background:var(--green);color:#fff}
-.linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:end}
+.bts{display:flex;gap:8px;flex-wrap:wrap}
+a.wa{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:#25d366;color:#08331a;font-weight:700;font-size:14px;text-decoration:none}
+.linha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end}
 @media(max-width:640px){.linha{grid-template-columns:1fr}}
 </style>
 <section id="telaAdmin" class="adm" hidden>
@@ -164,22 +170,21 @@ main.wrap{padding-top:40px;padding-bottom:56px}
 <h2>Painel da organizadora</h2>
 <form id="fAdm"><label for="admCod">Código da organizadora</label><input id="admCod" type="password" autocomplete="off"><p></p><button type="submit">Abrir painel</button></form>
 <p class="msg" id="msgAdm" role="status"></p>
-<p class="lead"><a href="#">Voltar</a></p>
 </div>
 <div class="box" id="admPainel" hidden>
-<div class="topo"><h2>Participantes</h2><a href="#">Voltar ao site</a></div>
-<p class="lead">O painel nunca mostra quem tirou quem. Cada pessoa cadastrada pega o próprio código em "Primeiro acesso".</p>
+<h2>Participantes</h2>
+<p class="lead" id="etapa"></p>
 <ul class="pess" id="lista"></ul>
-<form id="fAdd" class="linha"><div><label for="nNome">Nome</label><input id="nNome" maxlength="60"></div><div><label for="nEmail">E-mail</label><input id="nEmail" type="email"></div><button type="submit" class="alt">Adicionar</button></form>
+<form id="fAdd" class="linha"><div><label for="nNome">Nome</label><input id="nNome" maxlength="60"></div><div><label for="nTel">WhatsApp <span>(opcional)</span></label><input id="nTel" inputmode="tel" placeholder="(51) 99999-0000"></div><button type="submit" class="alt">Adicionar</button></form>
 <label for="cores">Cores possíveis para a bebida <span>(separadas por vírgula; uma diferente para cada pessoa)</span></label>
 <input id="cores">
 <p></p>
-<div class="tags" style="gap:10px"><button type="button" class="ghost" id="btnCores">Salvar cores</button><button type="button" id="btnAbrir">Liberar o sorteio</button></div>
+<div class="bts"><button type="button" class="ghost" id="btnCores">Salvar cores</button><button type="button" id="btnSortearTodos">Fazer o sorteio</button></div>
 <p class="msg" id="msgPainel" role="status"></p>
-<p class="lead" id="pend"></p>
 </div>
 </section>
 </main>
+<dialog id="dlg" style="border:0;border-radius:20px;padding:24px;max-width:420px;background:var(--bg);color:var(--ink)"><h3 style="font-size:26px;color:var(--red)">Fazer o sorteio?</h3><p id="dlgP"></p><div class="bts" style="justify-content:flex-end"><button type="button" class="ghost" id="dlgNao">Cancelar</button><button type="button" id="dlgSim">Sortear</button></div></dialog>
 
 <script>
 {
@@ -194,16 +199,16 @@ async function rpc(fn,args){
 }
 const store={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
 const CAMPOS=[['doces','🍬 Doces'],['salgados','🥟 Salgados'],['bebidas','🥤 Bebidas'],['cor','🎨 Cor favorita'],['nao','🚫 Não gosta / não pode'],['recado','💌 Recado']];
-let eu=null;
+const TOKEN=new URLSearchParams(location.search).get('p');
+const BASE=location.origin+location.pathname;
+let pin=null,tela='semLink';
 
-function rota(){const adm=location.hash==='#admin';$('telaAdmin').hidden=!adm;$('telaLogin').hidden=$('telaPrimeiro').hidden=adm||!!eu;$('telaEu').hidden=adm||!eu}
-let novo=null;
-$('fPrimeiro').addEventListener('submit',async e=>{e.preventDefault();$('btnPrimeiro').disabled=true;msg('msgPrimeiro','Gerando…');
- const email=$('email1').value.trim().toLowerCase();
- try{const r=await rpc('primeiro_acesso',{p_email:email});novo={email,codigo:r.codigo};
-  $('codOla').textContent='Oi, '+r.nome+'! Seu código é:';$('codTxt').textContent=r.codigo;$('codBox').hidden=false;$('fPrimeiro').hidden=true}
- catch(err){msg('msgPrimeiro',err.message,true)}$('btnPrimeiro').disabled=false});
-$('btnUsarCod').addEventListener('click',async()=>{try{await entrar(novo.email,novo.codigo)}catch(err){msg('msgPrimeiro',err.message,true)}});
+function mostra(t){tela=t;rota()}
+function rota(){
+ const adm=location.hash==='#admin';
+ $('telaAdmin').hidden=!adm;
+ for(const[id,n]of[['telaSemLink','semLink'],['telaCriarPin','criar'],['telaPin','pin'],['telaEu','eu']])$(id).hidden=adm||tela!==n;
+}
 addEventListener('hashchange',rota);
 
 function mostraAmigo(a){
@@ -211,75 +216,99 @@ function mostraAmigo(a){
  $('antes').hidden=true;$('depois').hidden=false;
  $('nomeAmigo').textContent=a.nome;$('corAmigo').textContent='Bebida da cor '+a.cor;
  const box=$('listaAmigoBox');box.textContent='';
- const l=a.lista&&CAMPOS.filter(([k])=>(a.lista[k]||'').trim());
- if(!l||!l.length){const p=document.createElement('p');p.textContent=a.nome+' ainda não preencheu a lista. Volte aqui mais tarde para ver. 💌';box.append(p);return}
+ const l=a.lista&&CAMPOS.filter(([k])=>k!=='recado'&&(a.lista[k]||'').trim());
+ if(a.lista&&(a.lista.recado||'').trim()){const r=document.createElement('p');r.className='recado';r.textContent='💌 “'+a.lista.recado.trim()+'”';box.append(r)}
+ if(!l||!l.length){if(box.childNodes.length)return;const p=document.createElement('p');p.textContent=a.nome+' ainda não preencheu a lista. Volte aqui mais tarde para ver. 💌';box.append(p);return}
  const dl=document.createElement('dl');dl.className='listaAmigo';
  for(const[k,t]of l){const dt=document.createElement('dt');dt.textContent=t;const dd=document.createElement('dd');dd.textContent=a.lista[k];dl.append(dt,dd)}
  box.append(dl);
 }
-function carrega(d){
- eu.nome=d.nome;$('ola').textContent='Oi, '+d.nome+'! 🎄';
+async function entrar(p){
+ const d=await rpc('entrar',{p_token:TOKEN,p_pin:p});pin=p;store.set('as_pin_'+TOKEN,p);
+ $('ola').textContent='Oi, '+d.nome+'! 🎄';
  const l=d.minha_lista||{};for(const[k]of CAMPOS)$(k).value=l[k]||'';
  mostraAmigo(d.amigo);
- if(!d.amigo&&!d.aberto){$('btnSortear').disabled=true;$('txtAntes').textContent='O sorteio ainda não foi liberado. Enquanto isso, preencha sua lista!'}
- else{$('btnSortear').disabled=false;$('txtAntes').textContent='Clique para sortear. Depois de sorteado, ele fica guardado com você.'}
- rota();
+ mostra('eu');
 }
-async function entrar(email,codigo){const d=await rpc('entrar',{p_email:email,p_codigo:codigo});eu={email,codigo};store.set('as_email',email);store.set('as_cod',codigo);carrega(d)}
 
-$('fLogin').addEventListener('submit',async e=>{e.preventDefault();$('btnEntrar').disabled=true;msg('msgLogin','Entrando…');
- try{await entrar($('email').value.trim().toLowerCase(),$('codigo').value.trim().toUpperCase());msg('msgLogin','');$('codigo').value=''}
- catch(err){msg('msgLogin',err.message,true)}$('btnEntrar').disabled=false});
-$('sair').addEventListener('click',()=>{eu=null;store.set('as_email',null);store.set('as_cod',null);rota()});
-
-$('btnSortear').addEventListener('click',async()=>{
- $('btnSortear').disabled=true;$('caixa').classList.add('chacoalha');msg('msgSorteio','Sorteando…');
- const espera=new Promise(r=>setTimeout(r,1600));
- try{const[a]=await Promise.all([rpc('sortear',{p_email:eu.email,p_codigo:eu.codigo}),espera]);mostraAmigo(a);msg('msgSorteio','')}
- catch(err){await espera;msg('msgSorteio',err.message,true);$('btnSortear').disabled=false}
- $('caixa').classList.remove('chacoalha');
-});
+$('fCriar').addEventListener('submit',async e=>{e.preventDefault();
+ const a=$('pin1').value.trim(),b=$('pin2').value.trim();
+ if(!/^\d{4}$/.test(a)){msg('msgCriar','O PIN precisa ter 4 números.',true);return}
+ if(a!==b){msg('msgCriar','Os dois PINs não são iguais.',true);return}
+ $('btnCriar').disabled=true;msg('msgCriar','Criando…');
+ try{await rpc('criar_pin',{p_token:TOKEN,p_pin:a});await entrar(a);msg('msgCriar','')}catch(err){msg('msgCriar',err.message,true)}
+ $('btnCriar').disabled=false});
+$('fPin').addEventListener('submit',async e=>{e.preventDefault();$('btnPin').disabled=true;msg('msgPin','Entrando…');
+ try{await entrar($('pin').value.trim());$('pin').value='';msg('msgPin','')}catch(err){msg('msgPin',err.message,true)}$('btnPin').disabled=false});
+$('sair').addEventListener('click',()=>{pin=null;store.set('as_pin_'+TOKEN,null);mostra('pin')});
 
 $('fLista').addEventListener('submit',async e=>{e.preventDefault();$('btnSalvar').disabled=true;msg('msgLista','Salvando…');
  const lista={};for(const[k]of CAMPOS)lista[k]=$(k).value;
- try{const r=await rpc('salvar_lista',{p_email:eu.email,p_codigo:eu.codigo,p_lista:lista});msg('msgLista','Salvo! Quem te tirou já consegue ver no site. 🎁')}
+ try{await rpc('salvar_lista',{p_token:TOKEN,p_pin:pin,p_lista:lista});msg('msgLista','Salvo! Quem te tirou já consegue ver no site. 🎁')}
  catch(err){msg('msgLista',err.message,true)}$('btnSalvar').disabled=false});
 
 /* ---------- organizadora ---------- */
 let adm=null;
+function linkDe(t){return BASE+'?p='+encodeURIComponent(t)}
+function msgPreencher(nome,t){return 'Oi, '+nome+'! 🎄\n\nVai rolar o *Amigo secreto dos Selistres*: cada um dá 1 doce, 1 salgado e 1 bebida de uma cor sorteada.\n\nAbre o seu link exclusivo, cria um PIN de 4 números e conta do que você gosta. Depois do sorteio eu te mando de novo para você ver quem tirou!\n\n'+linkDe(t)+'\n\nNão manda esse link para ninguém! 🤫'}
+function msgResultado(nome,t){return 'Oi, '+nome+'! 🎁\n\nO sorteio do *Amigo secreto dos Selistres* saiu!\n\nAbre o seu link exclusivo e digita o seu PIN para ver quem você tirou, a cor da bebida, o recadinho e do que a pessoa gosta.\n\n'+linkDe(t)+'\n\nShhh… é segredo! 🤫'}
+function btnWa(p,txt,rotulo){const a=document.createElement('a');a.className='wa';a.target='_blank';a.rel='noopener noreferrer';a.textContent=rotulo;a.href='https://wa.me/'+(p.telefone||'')+'?text='+encodeURIComponent(txt);return a}
+let ultimo=null;
 function renderAdm(d){
+ ultimo=d;
  $('admLogin').hidden=true;$('admPainel').hidden=false;
  const ul=$('lista');ul.textContent='';
- const comecou=d.participantes.some(p=>p.ja_sorteou);
- for(const p of d.participantes){
+ const ps=d.participantes,feitas=ps.filter(p=>p.lista_ok).length;
+ $('etapa').textContent=d.sorteado
+  ?'✅ Sorteio feito e gravado. Agora mande o resultado para cada um pelo WhatsApp. O painel nunca mostra quem tirou quem.'
+  :'Etapa 1: mande o link para cada um preencher a lista ('+feitas+' de '+ps.length+' preencheram). Quando todos terminarem, clique em "Fazer o sorteio".';
+ for(const p of ps){
   const li=document.createElement('li');
-  const q=document.createElement('div');q.className='q';const b=document.createElement('b');b.textContent=p.nome;const s=document.createElement('small');s.textContent=p.email;q.append(b,s);
+  const q=document.createElement('div');q.className='q';const b=document.createElement('b');b.textContent=p.nome;q.append(b);
+  if(p.telefone){const s=document.createElement('small');s.textContent='+'+p.telefone;q.append(s)}
   const t=document.createElement('div');t.className='tags';
-  for(const[on,txt]of[[p.ativado,'pegou o código'],[p.ja_sorteou,'já sorteou'],[p.lista_ok,'lista preenchida']]){const x=document.createElement('span');x.className='tag'+(on?' on':'');x.textContent=txt;t.append(x)}
-  li.append(q,t);
-  if(p.ativado){const r=document.createElement('button');r.type='button';r.className='ghost mini';r.textContent='Perdeu o código';
-   r.onclick=()=>acao('admin_liberar_codigo',{p_id:p.id},p.nome+' pode fazer o primeiro acesso de novo. O sorteio e a lista continuam guardados.');li.append(r)}
-  if(!comecou){const x=document.createElement('button');x.type='button';x.className='ghost mini';x.textContent='Remover';x.onclick=()=>acao('admin_remover',{p_id:p.id},p.nome+' removido(a).');li.append(x)}
-  ul.append(li);
+  for(const[on,txt]of[[p.ativado,'criou o PIN'],[p.lista_ok,'lista preenchida']]){const x=document.createElement('span');x.className='tag'+(on?' on':'');x.textContent=txt;t.append(x)}
+  const bts=document.createElement('div');bts.className='bts';
+  const txt=d.sorteado?msgResultado(p.nome,p.token):msgPreencher(p.nome,p.token);
+  bts.append(btnWa(p,txt,d.sorteado?'Enviar resultado no WhatsApp':'Enviar link no WhatsApp'));
+  const cp=document.createElement('button');cp.type='button';cp.className='ghost mini';cp.textContent='Copiar mensagem';
+  cp.onclick=async()=>{try{await navigator.clipboard.writeText(txt);msg('msgPainel','Mensagem de '+p.nome+' copiada.')}catch(e){msg('msgPainel',linkDe(p.token))}};bts.append(cp);
+  if(p.ativado){const n=document.createElement('button');n.type='button';n.className='ghost mini';n.textContent='Esqueceu o PIN';
+   n.onclick=()=>acao('admin_novo_link',{p_id:p.id},'Link novo de '+p.nome+' pronto (o antigo parou de funcionar). Mande de novo pelo WhatsApp.');bts.append(n)}
+  if(!d.sorteado){const x=document.createElement('button');x.type='button';x.className='ghost mini';x.textContent='Remover';x.onclick=()=>acao('admin_remover',{p_id:p.id},p.nome+' removido(a).');bts.append(x)}
+  li.append(q,t,bts);ul.append(li);
  }
- if(!d.participantes.length){const li=document.createElement('li');li.textContent='Ninguém cadastrado ainda. Adicione os primos abaixo.';ul.append(li)}
- $('fAdd').hidden=comecou;
- $('cores').value=(d.cores||[]).join(', ');
- $('btnAbrir').textContent=d.aberto?'Fechar o sorteio':'Liberar o sorteio';$('btnAbrir').dataset.aberto=d.aberto?'1':'';
- $('pend').textContent='';
+ if(!ps.length){const li=document.createElement('li');li.textContent='Ninguém cadastrado ainda. Adicione os primos abaixo.';ul.append(li)}
+ $('fAdd').hidden=d.sorteado;
+ $('cores').value=(d.cores||[]).join(', ');$('cores').disabled=d.sorteado;
+ $('btnCores').hidden=d.sorteado;$('btnSortearTodos').hidden=d.sorteado;
 }
 async function recarrega(){renderAdm(await rpc('admin_listar',{p_admin:adm}))}
-async function acao(fn,args,ok){msg('msgPainel','…');try{await rpc(fn,Object.assign({p_admin:adm},args));await recarrega();msg('msgPainel',ok)}catch(err){msg('msgPainel',err.message,true)}}
+async function acao(fn,args,ok){msg('msgPainel','…');try{await rpc(fn,Object.assign({p_admin:adm},args));await recarrega();msg('msgPainel',ok);return true}catch(err){msg('msgPainel',err.message,true);return false}}
 $('fAdm').addEventListener('submit',async e=>{e.preventDefault();msg('msgAdm','Abrindo…');adm=$('admCod').value.trim();
  try{await recarrega();msg('msgAdm','');$('admCod').value=''}catch(err){adm=null;msg('msgAdm',err.message,true)}});
-$('fAdd').addEventListener('submit',e=>{e.preventDefault();const n=$('nNome').value.trim(),m=$('nEmail').value.trim();if(!n||!m){msg('msgPainel','Preencha nome e e-mail.',true);return}
- acao('admin_adicionar',{p_nome:n,p_email:m},n+' cadastrado(a)! Agora é só fazer o primeiro acesso no site.').then(()=>{if(!$('msgPainel').classList.contains('erro')){$('nNome').value='';$('nEmail').value=''}})});
-$('btnCores').addEventListener('click',()=>acao('admin_config',{p_aberto:null,p_cores:$('cores').value.split(',').map(s=>s.trim()).filter(Boolean)},'Cores salvas.'));
-$('btnAbrir').addEventListener('click',()=>{const abrir=!$('btnAbrir').dataset.aberto;acao('admin_config',{p_aberto:abrir,p_cores:null},abrir?'Sorteio liberado! 🎉':'Sorteio fechado.')});
+$('fAdd').addEventListener('submit',async e=>{e.preventDefault();const n=$('nNome').value.trim();if(!n){msg('msgPainel','Preencha o nome.',true);return}
+ if(await acao('admin_adicionar',{p_nome:n,p_telefone:$('nTel').value},n+' cadastrado(a)! Agora mande o link no WhatsApp.')){$('nNome').value='';$('nTel').value=''}});
+$('btnCores').addEventListener('click',()=>acao('admin_config',{p_cores:$('cores').value.split(',').map(s=>s.trim()).filter(Boolean)},'Cores salvas.'));
+$('btnSortearTodos').addEventListener('click',()=>{
+ const ps=ultimo?ultimo.participantes:[],falta=ps.filter(p=>!p.lista_ok).map(p=>p.nome);
+ $('dlgP').textContent='Vou sortear '+ps.length+' pessoas de uma vez. Ninguém tira a si mesmo, ninguém é tirado duas vezes, e o resultado fica gravado: não dá para refazer.'+(falta.length?' Atenção: ainda não preencheram a lista: '+falta.join(', ')+'. (Elas podem preencher depois.)':'');
+ $('dlg').showModal();
+});
+$('dlgNao').addEventListener('click',()=>$('dlg').close());
+$('dlgSim').addEventListener('click',async()=>{$('dlg').close();await acao('admin_sortear',{},'Sorteio feito! 🎉 Agora mande o resultado para cada um.')});
 
+/* ---------- início ---------- */
 rota();
-const se=store.get('as_email'),sc=store.get('as_cod');
-if(se&&sc)entrar(se,sc).catch(()=>{store.set('as_email',null);store.set('as_cod',null)});
+if(TOKEN){
+ rpc('link_info',{p_token:TOKEN}).then(async i=>{
+  $('olaPin').textContent='Oi, '+i.nome+'! 🎄';$('olaEntrar').textContent='Oi, '+i.nome+'! 🎄';
+  if(!i.tem_pin){mostra('criar');return}
+  const s=store.get('as_pin_'+TOKEN);
+  if(s){try{await entrar(s);return}catch(e){store.set('as_pin_'+TOKEN,null)}}
+  mostra('pin');
+ }).catch(err=>{mostra('semLink');$('telaSemLink').querySelector('.lead').textContent=err.message});
+}else mostra('semLink');
 }
 </script>
 </body>
