@@ -47,7 +47,7 @@ label{display:block;font-weight:700;margin:14px 0 6px}label span{font-weight:400
 <div class="wrap">
 <div>
 <h1>Amigo secreto dos Selistres</h1>
-<p>Entre com seu e-mail e o código que chegou para você, sorteie seu amigo secreto e conte do que você gosta.</p>
+<p>Entre com seu e-mail e seu código pessoal, sorteie seu amigo secreto e conte do que você gosta.</p>
 <ul class="rules"><li>🍬 1 doce</li><li>🥟 1 salgado</li><li>🥤 1 bebida da <b>cor sorteada</b></li></ul>
 </div>
 <svg viewBox="0 0 420 300" role="img" aria-label="Três presentes embrulhados: um doce, um salgado e uma bebida colorida, sob um varal de luzes">
@@ -94,13 +94,29 @@ main{padding:40px 0 56px}
 
 <section id="telaLogin" class="box">
 <h2>Entrar</h2>
-<p class="lead">Use o e-mail cadastrado e o código de 6 letras e números que chegou no seu e-mail.</p>
+<p class="lead">Use o e-mail cadastrado e o seu código de 6 letras e números.</p>
 <form id="fLogin">
 <label for="email">E-mail</label><input id="email" type="email" autocomplete="email" required>
 <label for="codigo">Código</label><input id="codigo" autocomplete="off" maxlength="12" required style="text-transform:uppercase;letter-spacing:4px">
 <p></p><button type="submit" id="btnEntrar">Entrar</button>
 <p class="msg" id="msgLogin" role="status"></p>
 </form>
+</section>
+
+<section id="telaPrimeiro" class="box" style="margin-top:18px">
+<h2 style="font-size:26px;color:var(--green)">Primeiro acesso</h2>
+<p class="lead">Ainda não tem código? Digite seu e-mail e o seu código aparece aqui, uma única vez. Anote ou tire um print!</p>
+<form id="fPrimeiro">
+<label for="email1">E-mail</label><input id="email1" type="email" autocomplete="email" required>
+<p></p><button type="submit" class="alt" id="btnPrimeiro">Pegar meu código</button>
+<p class="msg" id="msgPrimeiro" role="status"></p>
+</form>
+<div id="codBox" hidden style="text-align:center;background:var(--green);color:#fff;border-radius:18px;padding:18px;margin-top:12px">
+<p style="margin:0" id="codOla"></p>
+<p id="codTxt" style="font-family:'Baloo 2';font-size:44px;font-weight:800;letter-spacing:8px;margin:6px 0;color:var(--gold)"></p>
+<p style="margin:0 0 12px">Guarde bem e não mostre para ninguém. 🤫</p>
+<button type="button" id="btnUsarCod" style="background:var(--gold);color:#1d1a17">Entrar com este código</button>
+</div>
 <p class="lead" style="margin-top:18px">É a organizadora? <a href="#admin">Abrir o painel</a></p>
 </section>
 
@@ -120,7 +136,7 @@ main{padding:40px 0 56px}
 </div>
 <form class="box" id="fLista" style="max-width:none;margin:0">
 <h2 style="font-size:28px">Minha lista de gostos</h2>
-<p class="lead">Quem te tirou vai receber isso por e-mail. Pode atualizar quando quiser.</p>
+<p class="lead">Só quem te tirou vê isso, aqui no site. Pode atualizar quando quiser.</p>
 <label for="doces">🍬 Doces que você ama <span>(chocolates, balas, bolos…)</span></label><textarea id="doces" maxlength="500"></textarea>
 <label for="salgados">🥟 Salgados que você ama</label><textarea id="salgados" maxlength="500"></textarea>
 <label for="bebidas">🥤 Bebidas que você ama</label><textarea id="bebidas" maxlength="500"></textarea>
@@ -152,7 +168,7 @@ main{padding:40px 0 56px}
 </div>
 <div class="box" id="admPainel" hidden>
 <div class="topo"><h2>Participantes</h2><a href="#">Voltar ao site</a></div>
-<p class="lead">O painel nunca mostra quem tirou quem. Cada pessoa cadastrada recebe um código pessoal por e-mail.</p>
+<p class="lead">O painel nunca mostra quem tirou quem. Cada pessoa cadastrada pega o próprio código em "Primeiro acesso".</p>
 <ul class="pess" id="lista"></ul>
 <form id="fAdd" class="linha"><div><label for="nNome">Nome</label><input id="nNome" maxlength="60"></div><div><label for="nEmail">E-mail</label><input id="nEmail" type="email"></div><button type="submit" class="alt">Adicionar</button></form>
 <label for="cores">Cores possíveis para a bebida <span>(separadas por vírgula; uma diferente para cada pessoa)</span></label>
@@ -180,7 +196,14 @@ const store={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}}
 const CAMPOS=[['doces','🍬 Doces'],['salgados','🥟 Salgados'],['bebidas','🥤 Bebidas'],['cor','🎨 Cor favorita'],['nao','🚫 Não gosta / não pode'],['recado','💌 Recado']];
 let eu=null;
 
-function rota(){const adm=location.hash==='#admin';$('telaAdmin').hidden=!adm;$('telaLogin').hidden=adm||!!eu;$('telaEu').hidden=adm||!eu}
+function rota(){const adm=location.hash==='#admin';$('telaAdmin').hidden=!adm;$('telaLogin').hidden=$('telaPrimeiro').hidden=adm||!!eu;$('telaEu').hidden=adm||!eu}
+let novo=null;
+$('fPrimeiro').addEventListener('submit',async e=>{e.preventDefault();$('btnPrimeiro').disabled=true;msg('msgPrimeiro','Gerando…');
+ const email=$('email1').value.trim().toLowerCase();
+ try{const r=await rpc('primeiro_acesso',{p_email:email});novo={email,codigo:r.codigo};
+  $('codOla').textContent='Oi, '+r.nome+'! Seu código é:';$('codTxt').textContent=r.codigo;$('codBox').hidden=false;$('fPrimeiro').hidden=true}
+ catch(err){msg('msgPrimeiro',err.message,true)}$('btnPrimeiro').disabled=false});
+$('btnUsarCod').addEventListener('click',async()=>{try{await entrar(novo.email,novo.codigo)}catch(err){msg('msgPrimeiro',err.message,true)}});
 addEventListener('hashchange',rota);
 
 function mostraAmigo(a){
@@ -189,7 +212,7 @@ function mostraAmigo(a){
  $('nomeAmigo').textContent=a.nome;$('corAmigo').textContent='Bebida da cor '+a.cor;
  const box=$('listaAmigoBox');box.textContent='';
  const l=a.lista&&CAMPOS.filter(([k])=>(a.lista[k]||'').trim());
- if(!l||!l.length){const p=document.createElement('p');p.textContent=a.nome+' ainda não preencheu a lista. Quando preencher, você recebe por e-mail. 💌';box.append(p);return}
+ if(!l||!l.length){const p=document.createElement('p');p.textContent=a.nome+' ainda não preencheu a lista. Volte aqui mais tarde para ver. 💌';box.append(p);return}
  const dl=document.createElement('dl');dl.className='listaAmigo';
  for(const[k,t]of l){const dt=document.createElement('dt');dt.textContent=t;const dd=document.createElement('dd');dd.textContent=a.lista[k];dl.append(dt,dd)}
  box.append(dl);
@@ -219,7 +242,7 @@ $('btnSortear').addEventListener('click',async()=>{
 
 $('fLista').addEventListener('submit',async e=>{e.preventDefault();$('btnSalvar').disabled=true;msg('msgLista','Salvando…');
  const lista={};for(const[k]of CAMPOS)lista[k]=$(k).value;
- try{const r=await rpc('salvar_lista',{p_email:eu.email,p_codigo:eu.codigo,p_lista:lista});msg('msgLista',r.avisado?'Salvo! Seu amigo secreto vai receber por e-mail. 🎁':'Salvo! Quando alguém te sortear, recebe sua lista por e-mail. 🎁')}
+ try{const r=await rpc('salvar_lista',{p_email:eu.email,p_codigo:eu.codigo,p_lista:lista});msg('msgLista','Salvo! Quem te tirou já consegue ver no site. 🎁')}
  catch(err){msg('msgLista',err.message,true)}$('btnSalvar').disabled=false});
 
 /* ---------- organizadora ---------- */
@@ -232,10 +255,10 @@ function renderAdm(d){
   const li=document.createElement('li');
   const q=document.createElement('div');q.className='q';const b=document.createElement('b');b.textContent=p.nome;const s=document.createElement('small');s.textContent=p.email;q.append(b,s);
   const t=document.createElement('div');t.className='tags';
-  for(const[on,txt]of[[p.ja_sorteou,'já sorteou'],[p.lista_ok,'lista preenchida']]){const x=document.createElement('span');x.className='tag'+(on?' on':'');x.textContent=txt;t.append(x)}
-  const r=document.createElement('button');r.type='button';r.className='ghost mini';r.textContent='Reenviar código';
-  r.onclick=()=>acao('admin_reenviar_codigo',{p_id:p.id},'Novo código de '+p.nome+' na fila de envio.');
-  li.append(q,t,r);
+  for(const[on,txt]of[[p.ativado,'pegou o código'],[p.ja_sorteou,'já sorteou'],[p.lista_ok,'lista preenchida']]){const x=document.createElement('span');x.className='tag'+(on?' on':'');x.textContent=txt;t.append(x)}
+  li.append(q,t);
+  if(p.ativado){const r=document.createElement('button');r.type='button';r.className='ghost mini';r.textContent='Perdeu o código';
+   r.onclick=()=>acao('admin_liberar_codigo',{p_id:p.id},p.nome+' pode fazer o primeiro acesso de novo. O sorteio e a lista continuam guardados.');li.append(r)}
   if(!comecou){const x=document.createElement('button');x.type='button';x.className='ghost mini';x.textContent='Remover';x.onclick=()=>acao('admin_remover',{p_id:p.id},p.nome+' removido(a).');li.append(x)}
   ul.append(li);
  }
@@ -243,14 +266,14 @@ function renderAdm(d){
  $('fAdd').hidden=comecou;
  $('cores').value=(d.cores||[]).join(', ');
  $('btnAbrir').textContent=d.aberto?'Fechar o sorteio':'Liberar o sorteio';$('btnAbrir').dataset.aberto=d.aberto?'1':'';
- $('pend').textContent=d.emails_pendentes?d.emails_pendentes+' e-mail(s) na fila, saindo em até 1 hora.':'Todos os e-mails foram enviados ✔';
+ $('pend').textContent='';
 }
 async function recarrega(){renderAdm(await rpc('admin_listar',{p_admin:adm}))}
 async function acao(fn,args,ok){msg('msgPainel','…');try{await rpc(fn,Object.assign({p_admin:adm},args));await recarrega();msg('msgPainel',ok)}catch(err){msg('msgPainel',err.message,true)}}
 $('fAdm').addEventListener('submit',async e=>{e.preventDefault();msg('msgAdm','Abrindo…');adm=$('admCod').value.trim();
  try{await recarrega();msg('msgAdm','');$('admCod').value=''}catch(err){adm=null;msg('msgAdm',err.message,true)}});
 $('fAdd').addEventListener('submit',e=>{e.preventDefault();const n=$('nNome').value.trim(),m=$('nEmail').value.trim();if(!n||!m){msg('msgPainel','Preencha nome e e-mail.',true);return}
- acao('admin_adicionar',{p_nome:n,p_email:m},n+' cadastrado(a)! O código vai por e-mail.').then(()=>{if(!$('msgPainel').classList.contains('erro')){$('nNome').value='';$('nEmail').value=''}})});
+ acao('admin_adicionar',{p_nome:n,p_email:m},n+' cadastrado(a)! Agora é só fazer o primeiro acesso no site.').then(()=>{if(!$('msgPainel').classList.contains('erro')){$('nNome').value='';$('nEmail').value=''}})});
 $('btnCores').addEventListener('click',()=>acao('admin_config',{p_aberto:null,p_cores:$('cores').value.split(',').map(s=>s.trim()).filter(Boolean)},'Cores salvas.'));
 $('btnAbrir').addEventListener('click',()=>{const abrir=!$('btnAbrir').dataset.aberto;acao('admin_config',{p_aberto:abrir,p_cores:null},abrir?'Sorteio liberado! 🎉':'Sorteio fechado.')});
 
